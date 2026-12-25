@@ -3,6 +3,7 @@ import { Search, Grid, List, Filter, X, ChevronLeft, ChevronRight, Calendar, Map
 import axios from "../api/axios";
 import { toImageUrl } from "../lib/utils";
 import ItemCard from "../components/ItemCard";
+import { ITEM_CATEGORIES, getCategoryLabel } from "../config/categories";
 import dayjs from "dayjs";
 import isBetween from "dayjs/plugin/isBetween";
 
@@ -29,9 +30,13 @@ export default function AdvancedSearch() {
   const [error, setError] = useState(null);
 
   const categories = useMemo(() => {
-    const set = new Set();
-    items.forEach((i) => { if (i.category) set.add(i.category); });
-    return Array.from(set);
+    const map = new Map(ITEM_CATEGORIES.map((c) => [c.value, c.label]));
+    items.forEach((i) => {
+      if (i.category && !map.has(i.category.toLowerCase())) {
+        map.set(i.category, getCategoryLabel(i.category));
+      }
+    });
+    return Array.from(map.entries()).map(([value, label]) => ({ value, label }));
   }, [items]);
 
   const buildParams = () => {
@@ -148,7 +153,7 @@ export default function AdvancedSearch() {
                   className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-transparent focus:border-blue-500 outline-none text-sm font-semibold transition-all cursor-pointer"
                 >
                   <option value="">All Items</option>
-                  {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+                  {categories.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                 </select>
               </div>
 

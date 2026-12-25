@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import AIMatchPopup from "../components/AIMatchPopup";
+import { ITEM_CATEGORIES } from "../config/categories";
 
 function CreateItem() {
   const navigate = useNavigate();
@@ -298,14 +299,11 @@ function CreateItem() {
               onChange={handleChange}
               required
             >
-              <option value="other">Other</option>
-              <option value="documents">Documents</option>
-              <option value="electronics">Electronics</option>
-              <option value="keys">Keys</option>
-              <option value="clothing">Clothing</option>
-              <option value="bags">Bags</option>
-              <option value="pets">Pets</option>
-              <option value="jewelry">Jewelry</option>
+              {ITEM_CATEGORIES.map((cat) => (
+                <option key={cat.value} value={cat.value}>
+                  {cat.label}
+                </option>
+              ))}
             </select>
           </div>
 

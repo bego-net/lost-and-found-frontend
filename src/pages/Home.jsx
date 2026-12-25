@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Search, Layers, MapPin, ShieldCheck, SlidersHorizontal, Sparkles, ArrowRight } from "lucide-react";
 import { useState } from "react";
+import { ITEM_CATEGORIES } from "../config/categories";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -71,11 +72,11 @@ export default function Home() {
                   className="px-4 py-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700 outline-none font-medium text-slate-600 dark:text-slate-300 focus:ring-2 ring-blue-500/50 transition-all cursor-pointer"
                 >
                   <option value="">Category</option>
-                  <option value="electronics">Electronics</option>
-                  <option value="documents">Documents</option>
-                  <option value="clothes">Clothes</option>
-                  <option value="bags">Bags</option>
-                  <option value="accessories">Accessories</option>
+                  {ITEM_CATEGORIES.map((cat) => (
+                    <option key={cat.value} value={cat.value}>
+                      {cat.label}
+                    </option>
+                  ))}
                 </select>
 
                 <input

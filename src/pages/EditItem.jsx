@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import BackButton from "../components/BackButton";
 import "leaflet/dist/leaflet.css";
 import { toImageUrl } from "../lib/utils";
+import { getCategoryOptionsForItem } from "../config/categories";
 
 function EditItem() {
   const { id } = useParams();
@@ -82,7 +83,7 @@ function EditItem() {
   /* ================= DELETE SINGLE IMAGE ================= */
   const deleteImage = async () => {
     const img = existingImages[sliderIndex];
-    if (!img || !img.public_id) {
+    if (!img || !img.url) {
       toast.warning("This image cannot be deleted");
       return;
     }
@@ -90,7 +91,7 @@ function EditItem() {
     try {
       await api.delete(`/items/${id}/image`, {
         headers: { Authorization: `Bearer ${token}` },
-        data: { public_id: img.public_id },
+        data: { image: img.url },
       });
 
       const updated = existingImages.filter((_, i) => i !== sliderIndex);
@@ -124,6 +125,10 @@ function EditItem() {
 
     const formData = new FormData();
     Object.entries(form).forEach(([k, v]) => formData.append(k, v));
+    formData.append(
+      "existingImages",
+      JSON.stringify(existingImages.map((img) => img.url).filter(Boolean))
+    );
     newImages.forEach((img) => formData.append("images", img));
 
     try {
@@ -213,6 +218,42 @@ function EditItem() {
           onChange={handleChange}
           rows="3"
           className="w-full p-3 rounded bg-gray-100 dark:bg-gray-800"
+          required
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <select
+            name="type"
+            value={form.type}
+            onChange={handleChange}
+            className="w-full p-3 rounded bg-gray-100 dark:bg-gray-800"
+            required
+          >
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+
+          <select
+            name="category"
+            value={form.category}
+            onChange={handleChange}
+            className="w-full p-3 rounded bg-gray-100 dark:bg-gray-800"
+            required
+          >
+            {getCategoryOptionsForItem(form.category).map((cat) => (
+              <option key={cat.value} value={cat.value}>
+                {cat.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <input
+          name="location"
+          value={form.location}
+          onChange={handleChange}
+          className="w-full p-3 rounded bg-gray-100 dark:bg-gray-800"
+          placeholder="Location"
           required
         />
 

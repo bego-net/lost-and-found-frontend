@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Tag, Calendar, ArrowRight, ImageOff } from "lucide-react";
 import dayjs from "dayjs";
 import { toImageUrl } from "../lib/utils";
+import { getCategoryLabel } from "../config/categories";
 
 function ItemCard({ item }) {
   const rawImage = item?.images?.[0];
@@ -60,7 +61,7 @@ function ItemCard({ item }) {
           <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
             <Tag size={14} />
             <span className="text-[10px] font-black uppercase tracking-wider">
-              {item.category || "General"}
+              {getCategoryLabel(item.category)}
             </span>
           </div>
           <div className="flex items-center gap-1 text-slate-400 text-[10px] font-bold">

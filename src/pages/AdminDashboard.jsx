@@ -22,6 +22,7 @@ import {
   LogOut
 } from "lucide-react";
 import { toImageUrl } from "../lib/utils";
+import { getCategoryOptionsForItem } from "../config/categories";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -547,14 +548,11 @@ function AdminDashboard() {
                       value={editItemForm.category}
                       onChange={e => setEditItemForm({ ...editItemForm, category: e.target.value })}
                     >
-                      <option value="other">Other</option>
-                      <option value="documents">Documents</option>
-                      <option value="electronics">Electronics</option>
-                      <option value="keys">Keys</option>
-                      <option value="clothing">Clothing</option>
-                      <option value="bags">Bags</option>
-                      <option value="pets">Pets</option>
-                      <option value="jewelry">Jewelry</option>
+                      {getCategoryOptionsForItem(editItemForm.category).map((cat) => (
+                        <option key={cat.value} value={cat.value}>
+                          {cat.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>

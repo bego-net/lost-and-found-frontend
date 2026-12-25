@@ -4,6 +4,7 @@ import AuthContext from "../context/AuthContext";
 import ItemCard from "../components/ItemCard";
 import { Search, MapPin, Filter, CheckCircle2, X, Calendar, Tag, ArrowUpDown, Clock } from "lucide-react";
 import SkeletonCard from "../components/skeletons/SkeletonCard";
+import { ITEM_CATEGORIES, matchesCategoryFilter } from "../config/categories";
 
 function ReturnedItems() {
   const { user } = useContext(AuthContext);
@@ -54,7 +55,7 @@ function ReturnedItems() {
 
     // 3. Filter by Category
     if (filters.category !== "all") {
-      result = result.filter(item => item.category === filters.category);
+      result = result.filter(item => matchesCategoryFilter(item, filters.category));
     }
 
     // 4. Sort by time
@@ -140,11 +141,11 @@ function ReturnedItems() {
                   className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border-none text-xs font-bold dark:text-white appearance-none cursor-pointer"
                 >
                   <option value="all">All Items</option>
-                  <option value="wallet">Wallet</option>
-                  <option value="phone">Phone</option>
-                  <option value="bag">Bag</option>
-                  <option value="id">ID Card</option>
-                  <option value="other">Other</option>
+                  {ITEM_CATEGORIES.map((cat) => (
+                    <option key={cat.value} value={cat.value}>
+                      {cat.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
