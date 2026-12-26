@@ -13,13 +13,18 @@ export default function Home() {
 
   const handleSearch = () => {
     const params = new URLSearchParams();
-    if (keyword) params.append("query", keyword);
+    if (keyword.trim()) params.append("query", keyword.trim());
     if (category) params.append("category", category);
-    if (location) params.append("location", location);
-    
+    if (location.trim()) params.append("location", location.trim());
     if (type) params.append("type", type);
 
     navigate(`/search?${params.toString()}`);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
   };
 
   return (
@@ -60,6 +65,7 @@ export default function Home() {
                   placeholder="What are you looking for?"
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
+                  onKeyDown={handleKeyDown}
                   className="w-full bg-transparent outline-none font-medium text-slate-900 dark:text-white"
                 />
               </div>
@@ -84,6 +90,7 @@ export default function Home() {
                   placeholder="Location"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
+                  onKeyDown={handleKeyDown}
                   className="px-4 py-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700 outline-none font-medium text-slate-900 dark:text-white focus:ring-2 ring-blue-500/50 transition-all"
                 />
 
