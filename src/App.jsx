@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import FloatingChatbot from "./components/chatbot/FloatingChatbot";
 
 /* Pages */
 const Home = lazy(() => import("./pages/Home"));
@@ -136,6 +137,7 @@ function AppContent() {
         <AnimatedRoutes />
       </div>
       {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <FloatingChatbot />}
     </div>
   );
 }
